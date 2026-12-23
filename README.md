@@ -6,9 +6,9 @@ Painel web para uma loja de ferragens que identifica **produtos parados há muit
 (Google Gemini) para **sugerir uma promoção**: tipo de ação, preço promocional, justificativa
 e mensagem de divulgação, sempre respeitando a regra de **nunca vender abaixo do custo**.
 
-> Projeto acadêmico de extensão. **Todos os dados são fictícios.**
+> Projeto acadêmico de extensão. **A loja (Ferragens Exemplo) e todos os dados são fictícios.**
 
-![Painel de Capital Imobilizado com a identidade visual da Nortesul Ferro e Aço](docs/painel.png)
+![Painel de Capital Imobilizado da loja fictícia Ferragens Exemplo](docs/painel.png)
 
 ---
 
@@ -173,7 +173,3 @@ $env:IA__Modelo = "gemini-3.8-flash"; dotnet run --project SistemaAlertaCapital
 ## Licença
 
 O código está sob a licença [MIT](LICENSE).
-
-O nome, o logotipo e a identidade visual da **Nortesul Ferro e Aço** pertencem à empresa e
-**não** estão cobertos pela licença: foram usados apenas para fins acadêmicos. Remova-os ou
-substitua-os antes de reutilizar este projeto.

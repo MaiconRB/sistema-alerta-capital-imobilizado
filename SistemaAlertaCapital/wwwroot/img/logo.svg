@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 48" role="img" aria-label="Ferragens Exemplo">
+  <path d="M14.5 5h19L43 24l-9.5 19h-19L5 24Z" fill="#0F4C5C"/>
+  <circle cx="24" cy="24" r="8.5" fill="#fff"/>
+  <circle cx="24" cy="24" r="4" fill="#C2410C"/>
+  <text x="54" y="22" font-family="Archivo, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#0F4C5C">FERRAGENS</text>
+  <text x="54" y="40" font-family="Archivo, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#C2410C">EXEMPLO</text>
+</svg>
