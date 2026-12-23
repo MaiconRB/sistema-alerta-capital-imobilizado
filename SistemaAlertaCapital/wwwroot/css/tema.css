@@ -1,28 +1,28 @@
 /* =============================================================================
-   Identidade visual — Nortesul Ferro e Aço
-   Cores extraídas do logotipo oficial (azul-marinho e vermelho).
+   Tema visual — Ferragens Exemplo (loja fictícia)
+   Paleta própria do projeto (petróleo e laranja).
    Fontes: Archivo (textos) e Archivo Black (títulos), via Google Fonts.
    Este arquivo é carregado DEPOIS do Bootstrap para sobrescrever o visual padrão.
    ============================================================================= */
 
 /* -----------------------------------------------------------------------------
-   1. Paleta da marca (variáveis reutilizadas em todo o arquivo)
+   1. Paleta do tema (variáveis reutilizadas em todo o arquivo)
    ----------------------------------------------------------------------------- */
 :root {
-    --ns-azul: #1a1f8f;          /* azul principal do "NORTESUL" */
-    --ns-azul-escuro: #0b0b6b;   /* sombra do azul no logotipo */
-    --ns-azul-claro: #e8e9f7;    /* fundo suave para destaques */
-    --ns-vermelho: #e3000f;      /* vermelho do "FERRO E AÇO" */
-    --ns-vermelho-claro: #fdecee;/* fundo suave para alertas */
-    --ns-cinza-fundo: #f4f5f9;   /* fundo geral da página */
+    --loja-primaria: #0f4c5c;          /* petróleo: cor principal */
+    --loja-primaria-escura: #0a3540;   /* petróleo escuro */
+    --loja-primaria-clara: #e6f0f2;    /* fundo suave para destaques */
+    --loja-destaque: #c2410c;      /* laranja: alertas e destaques */
+    --loja-destaque-claro: #fdf0e8;/* fundo suave para alertas */
+    --loja-cinza-fundo: #f4f6f7;   /* fundo geral da página */
 
-    /* Faz o Bootstrap usar as cores da marca como "primary" e "danger" */
-    --bs-primary: var(--ns-azul);
-    --bs-primary-rgb: 26, 31, 143;
-    --bs-danger: var(--ns-vermelho);
-    --bs-danger-rgb: 227, 0, 15;
-    --bs-link-color: var(--ns-azul);
-    --bs-link-color-rgb: 26, 31, 143;
+    /* Faz o Bootstrap usar as cores do tema como "primary" e "danger" */
+    --bs-primary: var(--loja-primaria);
+    --bs-primary-rgb: 15, 76, 92;
+    --bs-danger: var(--loja-destaque);
+    --bs-danger-rgb: 194, 65, 12;
+    --bs-link-color: var(--loja-primaria);
+    --bs-link-color-rgb: 15, 76, 92;
 
     /* Fonte padrão de todo o sistema */
     --bs-body-font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -34,7 +34,7 @@
    fixo por posição absoluta como no template original.
    ----------------------------------------------------------------------------- */
 body {
-    background-color: var(--ns-cinza-fundo);
+    background-color: var(--loja-cinza-fundo);
     min-height: 100vh;
     margin-bottom: 0;
     display: flex;
@@ -46,59 +46,59 @@ main {
     min-width: 0;   /* impede que conteúdo largo estique a página no celular */
 }
 
-/* Títulos com a fonte "pesada", lembrando as letras do logotipo */
-h1, h2, h3, .ns-titulo {
+/* Títulos com a fonte "pesada" */
+h1, h2, h3, .loja-titulo {
     font-family: "Archivo Black", "Archivo", system-ui, sans-serif;
-    color: var(--ns-azul);
+    color: var(--loja-primaria);
     letter-spacing: 0.01em;
 }
 
 /* -----------------------------------------------------------------------------
-   3. Barra superior: fundo branco com faixa azul-marinho e fio vermelho
+   3. Barra superior: fundo branco com faixa petróleo e fio laranja
    ----------------------------------------------------------------------------- */
-.ns-navbar {
+.loja-navbar {
     background-color: #fff;
-    border-bottom: 4px solid var(--ns-azul);
-    box-shadow: 0 3px 0 var(--ns-vermelho);  /* fio vermelho logo abaixo */
+    border-bottom: 4px solid var(--loja-primaria);
+    box-shadow: 0 3px 0 var(--loja-destaque);  /* fio laranja logo abaixo */
     margin-bottom: 1.75rem;
 }
 
-.ns-logo {
+.loja-logo {
     height: 44px;
     width: auto;
 }
 
 /* Nome do sistema ao lado do logotipo */
-.ns-nome-sistema {
-    border-left: 2px solid var(--ns-azul-claro);
+.loja-nome-sistema {
+    border-left: 2px solid var(--loja-primaria-clara);
     padding-left: 0.75rem;
     margin-left: 0.75rem;
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--ns-azul-escuro);
+    color: var(--loja-primaria-escura);
     line-height: 1.2;
 }
 
-.ns-navbar .nav-link {
-    color: var(--ns-azul) !important;
+.loja-navbar .nav-link {
+    color: var(--loja-primaria) !important;
     font-weight: 600;
 }
 
-.ns-navbar .nav-link:hover {
-    color: var(--ns-vermelho) !important;
+.loja-navbar .nav-link:hover {
+    color: var(--loja-destaque) !important;
 }
 
 /* -----------------------------------------------------------------------------
    4. Cartões de resumo do painel
    ----------------------------------------------------------------------------- */
-.ns-card {
+.loja-card {
     border: 0;
-    border-left: 6px solid var(--ns-azul);
+    border-left: 6px solid var(--loja-primaria);
     border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(11, 11, 107, 0.08);
+    box-shadow: 0 2px 8px rgba(10, 53, 64, 0.08);
 }
 
-.ns-card .ns-card-rotulo {
+.loja-card .loja-card-rotulo {
     text-transform: uppercase;
     font-size: 0.75rem;
     font-weight: 700;
@@ -106,174 +106,174 @@ h1, h2, h3, .ns-titulo {
     color: #5a5f7a;
 }
 
-.ns-card .ns-card-valor {
+.loja-card .loja-card-valor {
     font-family: "Archivo Black", "Archivo", sans-serif;
     font-size: 1.9rem;
-    color: var(--ns-azul);
+    color: var(--loja-primaria);
 }
 
-/* Cartão de alerta (capital imobilizado): vermelho da marca */
-.ns-card-alerta {
-    border-left-color: var(--ns-vermelho);
-    background-color: var(--ns-vermelho-claro);
+/* Cartão de alerta (capital imobilizado): laranja do tema */
+.loja-card-alerta {
+    border-left-color: var(--loja-destaque);
+    background-color: var(--loja-destaque-claro);
 }
 
-.ns-card-alerta .ns-card-valor {
-    color: var(--ns-vermelho);
+.loja-card-alerta .loja-card-valor {
+    color: var(--loja-destaque);
 }
 
 /* -----------------------------------------------------------------------------
    5. Tabela de produtos parados
    ----------------------------------------------------------------------------- */
-.ns-tabela {
+.loja-tabela {
     background-color: #fff;
     border-radius: 0.5rem;
     /* Mantém a rolagem horizontal do "table-responsive" em telas pequenas
        (a tabela rola dentro da caixa, sem alargar a página) */
     overflow-x: auto;
-    box-shadow: 0 2px 8px rgba(11, 11, 107, 0.08);
+    box-shadow: 0 2px 8px rgba(10, 53, 64, 0.08);
 }
 
 /* Em telas pequenas, evita que os textos quebrem em várias linhas;
    a tabela passa a rolar lateralmente */
-.ns-tabela th,
-.ns-tabela td {
+.loja-tabela th,
+.loja-tabela td {
     white-space: nowrap;
 }
 
 /* Exceção: o nome do produto pode quebrar linha, para a tabela caber
    inteira em telas de notebook (a partir de ~1280 px) */
-.ns-tabela td:first-child {
+.loja-tabela td:first-child {
     white-space: normal;
     min-width: 13rem;
 }
 
-.ns-tabela thead th {
-    background-color: var(--ns-azul);
+.loja-tabela thead th {
+    background-color: var(--loja-primaria);
     color: #fff;
     font-weight: 600;
     border-bottom: 0;
 }
 
-.ns-tabela tfoot td {
-    background-color: var(--ns-azul-claro);
-    color: var(--ns-azul-escuro);
+.loja-tabela tfoot td {
+    background-color: var(--loja-primaria-clara);
+    color: var(--loja-primaria-escura);
 }
 
 /* Selos de "dias sem venda" */
-.ns-selo-atencao {
+.loja-selo-atencao {
     background-color: #ffc107;
     color: #212529;
 }
 
-.ns-selo-critico {
-    background-color: var(--ns-vermelho);
+.loja-selo-critico {
+    background-color: #b91c1c;  /* vermelho: situação crítica */
     color: #fff;
 }
 
 /* -----------------------------------------------------------------------------
-   6. Botões na cor da marca
+   6. Botões na cor do tema
    ----------------------------------------------------------------------------- */
 .btn-primary {
-    --bs-btn-bg: var(--ns-azul);
-    --bs-btn-border-color: var(--ns-azul);
-    --bs-btn-hover-bg: var(--ns-azul-escuro);
-    --bs-btn-hover-border-color: var(--ns-azul-escuro);
-    --bs-btn-active-bg: var(--ns-azul-escuro);
-    --bs-btn-active-border-color: var(--ns-azul-escuro);
+    --bs-btn-bg: var(--loja-primaria);
+    --bs-btn-border-color: var(--loja-primaria);
+    --bs-btn-hover-bg: var(--loja-primaria-escura);
+    --bs-btn-hover-border-color: var(--loja-primaria-escura);
+    --bs-btn-active-bg: var(--loja-primaria-escura);
+    --bs-btn-active-border-color: var(--loja-primaria-escura);
 }
 
 .btn-outline-primary {
-    --bs-btn-color: var(--ns-azul);
-    --bs-btn-border-color: var(--ns-azul);
-    --bs-btn-hover-bg: var(--ns-azul);
-    --bs-btn-hover-border-color: var(--ns-azul);
-    --bs-btn-active-bg: var(--ns-azul-escuro);
-    --bs-btn-active-border-color: var(--ns-azul-escuro);
-    --bs-btn-disabled-color: var(--ns-azul);
-    --bs-btn-disabled-border-color: var(--ns-azul);
+    --bs-btn-color: var(--loja-primaria);
+    --bs-btn-border-color: var(--loja-primaria);
+    --bs-btn-hover-bg: var(--loja-primaria);
+    --bs-btn-hover-border-color: var(--loja-primaria);
+    --bs-btn-active-bg: var(--loja-primaria-escura);
+    --bs-btn-active-border-color: var(--loja-primaria-escura);
+    --bs-btn-disabled-color: var(--loja-primaria);
+    --bs-btn-disabled-border-color: var(--loja-primaria);
 }
 
-/* Contorno de foco (acessibilidade) na cor da marca */
+/* Contorno de foco (acessibilidade) na cor do tema */
 .btn:focus, .btn:active:focus, .form-control:focus {
-    box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem rgba(26, 31, 143, 0.5);
+    box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem rgba(15, 76, 92, 0.5);
 }
 
 /* Cabeçalho do modal da mensagem promocional */
-.ns-modal-cabecalho {
-    background-color: var(--ns-azul);
+.loja-modal-cabecalho {
+    background-color: var(--loja-primaria);
     color: #fff;
 }
 
-.ns-modal-cabecalho .modal-title {
+.loja-modal-cabecalho .modal-title {
     color: #fff;
 }
 
 /* Sugestão de promoção (dentro do modal) */
-.ns-promo-tipo {
-    background-color: var(--ns-azul);
+.loja-promo-tipo {
+    background-color: var(--loja-primaria);
     color: #fff;
 }
 
 /* Bloco "De → Por" com o desconto em destaque */
-.ns-promo-preco {
+.loja-promo-preco {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
     padding: 1rem;
     border-radius: 0.5rem;
-    background-color: var(--ns-vermelho-claro);
+    background-color: var(--loja-destaque-claro);
 }
 
-.ns-promo-de {
+.loja-promo-de {
     font-size: 1.1rem;
     color: #6c757d;
     text-decoration: line-through;
 }
 
-.ns-promo-seta {
+.loja-promo-seta {
     font-size: 1.5rem;
-    color: var(--ns-azul);
+    color: var(--loja-primaria);
 }
 
-.ns-promo-por {
+.loja-promo-por {
     font-family: "Archivo Black", "Archivo", sans-serif;
     font-size: 1.8rem;
-    color: var(--ns-vermelho);
+    color: var(--loja-destaque);
 }
 
-.ns-promo-desconto {
+.loja-promo-desconto {
     margin-left: auto;
     padding: 0.35rem 0.75rem;
     border-radius: 999px;
-    background-color: var(--ns-vermelho);
+    background-color: var(--loja-destaque);
     color: #fff;
     font-weight: 700;
 }
 
 /* Caixas de indicadores (lucro por unidade e valor a recuperar) */
-.ns-promo-indicador {
+.loja-promo-indicador {
     height: 100%;
     padding: 0.6rem 0.8rem;
     border-radius: 0.5rem;
-    background-color: var(--ns-azul-claro);
-    color: var(--ns-azul-escuro);
+    background-color: var(--loja-primaria-clara);
+    color: var(--loja-primaria-escura);
 }
 
 /* -----------------------------------------------------------------------------
-   7. Rodapé: azul-marinho com texto branco
+   7. Rodapé: petróleo escuro com texto branco
    ----------------------------------------------------------------------------- */
-.ns-rodape {
+.loja-rodape {
     flex-shrink: 0;
-    background-color: var(--ns-azul-escuro);
-    border-top: 3px solid var(--ns-vermelho);
+    background-color: var(--loja-primaria-escura);
+    border-top: 3px solid var(--loja-destaque);
     color: rgba(255, 255, 255, 0.85);
     font-size: 0.85rem;
     padding: 1rem 0;
     margin-top: 2rem;
 }
 
-.ns-rodape strong {
+.loja-rodape strong {
     color: #fff;
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Alerta de Capital Imobilizado | Nortesul Ferro e Aço</title>
+    <title>@ViewData["Title"] - Alerta de Capital Imobilizado | Ferragens Exemplo</title>
     <script type="importmap"></script>
 
     @* Fontes da identidade visual (Google Fonts): Archivo para textos e Archivo Black para títulos *@
@@ -15,17 +15,17 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SistemaAlertaCapital.styles.css" asp-append-version="true" />
 
-    @* Identidade visual da Nortesul: carregado por último para sobrescrever o Bootstrap *@
-    <link rel="stylesheet" href="~/css/nortesul.css" asp-append-version="true" />
+    @* Tema visual da loja fictícia: carregado por último para sobrescrever o Bootstrap *@
+    <link rel="stylesheet" href="~/css/tema.css" asp-append-version="true" />
 </head>
 <body>
-    @* Barra de navegação superior com o logotipo da empresa *@
+    @* Barra de navegação superior com o logotipo da loja fictícia *@
     <header>
-        <nav class="navbar navbar-expand-sm navbar-light ns-navbar">
+        <nav class="navbar navbar-expand-sm navbar-light loja-navbar">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Dashboard" asp-action="Index">
-                    <img src="~/img/nortesul-logo.png" alt="Nortesul Ferro e Aço" class="ns-logo" />
-                    <span class="ns-nome-sistema d-none d-md-inline">Alerta de<br />Capital Imobilizado</span>
+                    <img src="~/img/logo.svg" alt="Ferragens Exemplo" class="loja-logo" />
+                    <span class="loja-nome-sistema d-none d-md-inline">Alerta de<br />Capital Imobilizado</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Alternar navegação">
@@ -50,9 +50,9 @@
     </main>
 
     @* Rodapé: deixa claro que é um projeto acadêmico com dados fictícios *@
-    <footer class="ns-rodape">
+    <footer class="loja-rodape">
         <div class="container">
-            <strong>Nortesul Ferro e Aço</strong> · Sistema de Alerta de Capital Imobilizado<br />
+            <strong>Ferragens Exemplo</strong> · Sistema de Alerta de Capital Imobilizado<br />
             Projeto acadêmico de extensão · Todos os dados exibidos são fictícios · &copy; 2026
         </div>
     </footer>

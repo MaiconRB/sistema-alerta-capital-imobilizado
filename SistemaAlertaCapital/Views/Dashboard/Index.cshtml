@@ -20,28 +20,28 @@
    - Produtos parados / ativos: contagem de cada grupo
    ========================================================================= *@
 <div class="row g-3 mb-4">
-    @* Cartão de alerta (vermelho da marca): valor financeiro parado *@
+    @* Cartão de alerta (cor de destaque): valor financeiro parado *@
     <div class="col-12 col-md-4">
-        <div class="card ns-card ns-card-alerta h-100">
+        <div class="card loja-card loja-card-alerta h-100">
             <div class="card-body">
-                <div class="ns-card-rotulo">Capital imobilizado</div>
-                <div class="ns-card-valor">@Model.TotalImobilizado.ToString("C")</div>
+                <div class="loja-card-rotulo">Capital imobilizado</div>
+                <div class="loja-card-valor">@Model.TotalImobilizado.ToString("C")</div>
             </div>
         </div>
     </div>
     <div class="col-6 col-md-4">
-        <div class="card ns-card h-100">
+        <div class="card loja-card h-100">
             <div class="card-body">
-                <div class="ns-card-rotulo">Produtos parados</div>
-                <div class="ns-card-valor">@Model.QuantidadeParados</div>
+                <div class="loja-card-rotulo">Produtos parados</div>
+                <div class="loja-card-valor">@Model.QuantidadeParados</div>
             </div>
         </div>
     </div>
     <div class="col-6 col-md-4">
-        <div class="card ns-card h-100">
+        <div class="card loja-card h-100">
             <div class="card-body">
-                <div class="ns-card-rotulo">Produtos ativos</div>
-                <div class="ns-card-valor">@Model.QuantidadeAtivos</div>
+                <div class="loja-card-rotulo">Produtos ativos</div>
+                <div class="loja-card-valor">@Model.QuantidadeAtivos</div>
             </div>
         </div>
     </div>
@@ -60,7 +60,7 @@
 }
 else
 {
-    <div class="table-responsive ns-tabela mb-2">
+    <div class="table-responsive loja-tabela mb-2">
         <table class="table table-hover align-middle mb-0">
             <thead>
                 <tr>
@@ -77,8 +77,8 @@ else
             <tbody>
                 @foreach (var produto in Model.ProdutosParados)
                 {
-                    // Destaque visual: vermelho da marca acima de 1 ano, amarelo nos demais
-                    var classeDias = produto.DiasSemVenda > 365 ? "ns-selo-critico" : "ns-selo-atencao";
+                    // Destaque visual: vermelho acima de 1 ano, amarelo nos demais
+                    var classeDias = produto.DiasSemVenda > 365 ? "loja-selo-critico" : "loja-selo-atencao";
 
                     <tr>
                         <td>@produto.NomeProduto</td>
@@ -112,8 +112,8 @@ else
     </div>
 
     <p class="small text-muted">
-        <span class="badge ns-selo-atencao">amarelo</span> mais de @Model.DiasLimite dias ·
-        <span class="badge ns-selo-critico">vermelho</span> mais de 365 dias sem venda
+        <span class="badge loja-selo-atencao">amarelo</span> mais de @Model.DiasLimite dias ·
+        <span class="badge loja-selo-critico">vermelho</span> mais de 365 dias sem venda
     </p>
 }
 
@@ -130,7 +130,7 @@ else
 <div class="modal fade" id="modalPromocao" tabindex="-1" aria-labelledby="modalPromocaoTitulo" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
-            <div class="modal-header ns-modal-cabecalho">
+            <div class="modal-header loja-modal-cabecalho">
                 <h5 class="modal-title" id="modalPromocaoTitulo">Sugestão de promoção</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
             </div>
@@ -138,34 +138,34 @@ else
                 @* Produto, tipo de promoção e origem (IA ou padrão) *@
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                     <strong id="promoProduto" class="me-auto"></strong>
-                    <span id="promoTipo" class="badge ns-promo-tipo"></span>
+                    <span id="promoTipo" class="badge loja-promo-tipo"></span>
                     <span id="promoOrigem" class="badge"></span>
                 </div>
 
                 @* Preço "de/por" e desconto *@
-                <div class="ns-promo-preco mb-3">
+                <div class="loja-promo-preco mb-3">
                     <div>
                         <div class="small text-muted">De</div>
-                        <div class="ns-promo-de" id="promoPrecoDe"></div>
+                        <div class="loja-promo-de" id="promoPrecoDe"></div>
                     </div>
-                    <div class="ns-promo-seta" aria-hidden="true">→</div>
+                    <div class="loja-promo-seta" aria-hidden="true">→</div>
                     <div>
                         <div class="small text-muted">Por</div>
-                        <div class="ns-promo-por" id="promoPrecoPor"></div>
+                        <div class="loja-promo-por" id="promoPrecoPor"></div>
                     </div>
-                    <div class="ns-promo-desconto" id="promoDesconto"></div>
+                    <div class="loja-promo-desconto" id="promoDesconto"></div>
                 </div>
 
                 @* Indicadores calculados pelo sistema *@
                 <div class="row g-2 mb-3">
                     <div class="col-6">
-                        <div class="ns-promo-indicador">
+                        <div class="loja-promo-indicador">
                             <div class="small text-muted">Lucro por unidade</div>
                             <div class="fw-bold" id="promoLucro"></div>
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="ns-promo-indicador">
+                        <div class="loja-promo-indicador">
                             <div class="small text-muted">Valor a recuperar (estoque todo)</div>
                             <div class="fw-bold" id="promoRecuperavel"></div>
                         </div>
