@@ -1,5 +1,7 @@
 # Sistema de Alerta de Capital Imobilizado
 
+[![CI](https://github.com/MaiconRB/sistema-alerta-capital-imobilizado/actions/workflows/ci.yml/badge.svg)](https://github.com/MaiconRB/sistema-alerta-capital-imobilizado/actions/workflows/ci.yml)
+
 Painel web para uma loja de ferragens que identifica **produtos parados há muito tempo**
 (sem venda há mais de 180 dias) e calcula o **valor financeiro imobilizado** em estoque
 (`quantidade em estoque × custo unitário`). Para cada produto parado, o sistema usa **IA**
@@ -132,6 +134,21 @@ Abra no navegador o endereço exibido no terminal (por padrão, <http://localhos
 | `docker compose up -d` | Liga o banco |
 | `docker compose down` | Desliga o banco (os dados são mantidos) |
 | `docker compose down -v` | Desliga e **apaga** os dados; o `setup_banco.sql` roda de novo na próxima subida |
+
+---
+
+## Testes
+
+Os testes unitários ficam no projeto `SistemaAlertaCapital.Tests` (xUnit em .NET 10) e cobrem
+`RegrasPromocao` e `SugestaoPromocaoService` com um `HttpMessageHandler` falso — sem precisar
+de internet, MySQL ou chave de API.
+
+```powershell
+dotnet test SistemaAlertaCapital.Tests
+```
+
+O workflow de integração contínua (`.github/workflows/ci.yml`) executa restauração, build em
+`Release` e testes automaticamente a cada `push` na `main` e em pull requests.
 
 ---
 
